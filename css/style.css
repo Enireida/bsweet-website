@@ -90,15 +90,10 @@ picture source{display:none}
 
 /* ---------- 5) Seksionet ---------- */
 /* Kreu */
-/* fotoja origjinale është 756 px e gjerë: kolona 620 px e mban të qartë */
-.hero{max-width:var(--wrap);margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr 620px;height:660px}
-.hero .pic{order:2;min-height:0}
-/* fotoja shkrihet me sfondin nga ana e tekstit */
-.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 47%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
-.hero .txt{align-self:center;padding:40px 10px 40px 0}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(56px,5.8vw,88px);line-height:.98;letter-spacing:-.01em}
-.hero .lead{color:var(--soft);font-size:18px;line-height:1.6;max-width:24em;margin-top:22px}
-.hero .acts{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero{padding:104px 32px 24px;text-align:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(60px,8.4vw,124px);line-height:.98;letter-spacing:-.015em}
+.hero .lead{color:var(--soft);font-size:19px;line-height:1.6;max-width:32em;margin:26px auto 0;text-wrap:balance}
+.hero .acts{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
 .kafe{max-width:var(--wrap);margin:0 auto;padding:110px 32px;display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:center}
 /* dy foto me të njëjtën lartësi: gjerësia ndahet sipas përmasave të secilës */
 .duo{display:flex;gap:16px;min-width:0}
@@ -161,7 +156,6 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* ---------- 6) Tablet dhe telefon ---------- */
 @media (min-width:761px) and (max-width:960px){
   .hd .in{gap:20px;padding:0 24px}.hd .logo{height:58px}.links{gap:22px}
-  .hero{grid-template-columns:1fr 1fr;height:560px}
   .kafe{grid-template-columns:1fr;gap:44px;padding:70px 32px}.kafe h2{font-size:46px}.duo{order:-1}
 }
 @media (max-width:760px){
@@ -172,12 +166,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .hd.open .links{display:flex}
   .no-js .links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;border:0;padding:0}
   .links a{display:block;padding:15px 24px;font-size:14px}.links a::after{display:none}
-  .hero{grid-template-columns:1fr;height:auto;padding:0}
-  .hero .pic{order:0;height:46svh;min-height:300px}
-  .hero .pic img{object-position:50% 60%;-webkit-mask-image:linear-gradient(0deg,transparent,#000 16%);mask-image:linear-gradient(0deg,transparent,#000 16%)}
-  .hero .txt{padding:14px 22px 24px}
-  .hero h1{font-size:clamp(46px,13.5vw,60px)}
-  .hero .lead{font-size:17px;margin-top:16px}
+  .hero{padding:52px 22px 0}
+  .hero h1{font-size:clamp(54px,17vw,76px)}
+  .hero .lead{font-size:17px;margin-top:18px}
   .hero .acts{margin-top:26px;gap:10px}
   .hero .acts .btn{flex:1;justify-content:center;padding:16px 12px;white-space:nowrap}
   .kafe{grid-template-columns:1fr;gap:44px;padding:56px 22px 64px}
