@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B Sweet — Llokum artizanal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#F6EFE6;--paper:#FBF8F3;--brown:#3A140C;--soft:#6E4B33;--gold:#B08A4F;--line:#CDB386;
+        --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--cream);color:var(--brown);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img{display:block;max-width:100%}
+  .serif{font-family:var(--serif)}
+  .eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .rule{width:64px;height:1.5px;background:var(--gold);margin:20px auto}
+
+  /* ---------- faqet (nënfaqet) ---------- */
+  .view{display:none;min-height:100vh;animation:in .45s ease}
+  .view.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ---------- HEADER (menuja lart) ---------- */
+  .hd{position:sticky;top:0;z-index:30;background:rgba(246,239,230,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(205,179,134,.6)}
+  .hd .in{max-width:1200px;margin:0 auto;height:86px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+  .hd .logo{height:50px}
+  .links{display:flex;gap:34px;list-style:none}
+  .links a{font-size:13.5px;letter-spacing:2.5px;text-transform:uppercase;padding:8px 0;position:relative;transition:.2s}
+  .links a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:.25s}
+  .links a:hover{color:var(--gold)}
+  .links a.on{color:var(--gold)}.links a.on:after{transform:none}
+  .hd .dm{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;background:var(--brown);color:var(--cream);padding:13px 20px;white-space:nowrap}
+  .hd .dm:hover{background:#561f13}
+  .burger{display:none;width:30px;height:20px;position:relative}
+  .burger i{position:absolute;left:0;right:0;height:1.5px;background:var(--brown);transition:.25s}
+  .burger i:nth-child(1){top:2px}.burger i:nth-child(2){top:9px}.burger i:nth-child(3){top:16px}
+  .hd.open .burger i:nth-child(1){top:9px;transform:rotate(45deg)}
+  .hd.open .burger i:nth-child(2){opacity:0}
+  .hd.open .burger i:nth-child(3){top:9px;transform:rotate(-45deg)}
+
+  /* ---------- KREU ---------- */
+  .hero{max-width:1200px;margin:0 auto;padding:110px 32px 100px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:72px;line-height:1.02;margin-top:18px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+  .hero .rule{margin:24px 0}
+  .hero p{color:var(--soft);font-size:18px;font-weight:300;max-width:470px;line-height:1.6}
+  .hero .acts{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn.line{background:none;color:var(--brown);border:1px solid var(--brown)}
+  .btn.line:hover{background:var(--brown);color:var(--cream)}
+  .hero .pic{position:relative}
+  .hero .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 52%;box-shadow:0 30px 60px rgba(58,20,12,.16)}
+  .hero .pic:before{content:"";position:absolute;inset:-20px 20px 20px -20px;border:1px solid var(--line);z-index:-1}
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+  .strip .p{padding:30px 20px;text-align:center;border-right:1px solid var(--line)}
+  .strip .p:last-child{border-right:0}
+  .strip b{display:block;font-family:var(--serif);font-size:25px;font-weight:600}
+  .strip span{font-size:14.5px;color:var(--soft)}
+  /* kontakt */
+  .ct{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .ct .c{background:var(--paper);border:1px solid var(--line);padding:34px 26px;text-align:center}
+  .ct .c .eyebrow{margin-bottom:10px}
+  .ct .c b{font-family:var(--serif);font-size:28px;font-weight:600;display:block;font-variant-numeric:lining-nums}
+  .ct .c span{color:var(--soft);font-size:15px;display:block;margin-top:6px}
+  footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;font-size:13px;color:var(--soft);letter-spacing:1px}
+
+  /* ---------- MENUJA (shfletuesi i faqeve) ---------- */
+  .viewer{max-width:1100px;margin:0 auto;padding:30px 20px 40px;text-align:center}
+  .stage{position:relative;margin:0 auto;max-width:560px}
+  .slides{position:relative;aspect-ratio:4/5;overflow:hidden;box-shadow:0 30px 60px rgba(58,20,12,.18)}
+  .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s,transform .45s;transform:scale(1.02)}
+  .slides img.on{opacity:1;transform:none}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(58,20,12,.12);transition:.25s}
+  .nav:hover{background:var(--brown);color:var(--cream)}
+  .nav svg{width:20px;height:20px}
+  .prev{left:-80px}.next{right:-80px}
+  .dots{display:flex;gap:10px;justify-content:center;margin-top:26px}
+  .dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);transition:.25s}
+  .dots button.on{background:var(--gold);width:28px;border-radius:5px}
+  .count{margin-top:14px;font-size:13px;letter-spacing:3px;color:var(--soft)}
+  .thumbs{display:flex;gap:12px;justify-content:center;margin-top:26px}
+  .thumbs button{width:76px;aspect-ratio:4/5;overflow:hidden;opacity:.5;border:1px solid transparent;transition:.25s}
+  .thumbs button.on{opacity:1;border-color:var(--gold)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- nënfaqet e tjera ---------- */
+  .page{max-width:1000px;margin:0 auto;padding:60px 24px 80px}
+  .ph{text-align:center;margin-bottom:50px}
+  .ph h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.05;margin-top:12px}
+  .ph p{color:var(--soft);font-size:17px;max-width:520px;margin:0 auto}
+  /* shijet — formati 1 */
+  .row{display:grid;grid-template-columns:1fr 380px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .no{font-family:var(--serif);color:var(--gold);font-size:22px;letter-spacing:2px}
+  .row h2{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1;letter-spacing:1px;margin-top:4px}
+  .row .ln{width:80px;height:1.5px;background:var(--gold);margin:16px 0 12px}
+  .row p{color:var(--soft);font-size:17px}
+  .row img{width:380px;height:300px;object-fit:cover}
+  .more{margin-top:40px;text-align:center;padding:34px;border:1px dashed var(--line)}
+  .more b{font-family:var(--serif);font-size:30px;font-weight:600;display:block}
+  .more span{color:var(--soft);display:block;margin:6px 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;background:var(--brown);color:var(--cream);font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;transition:.25s}
+  .btn:hover{background:#561f13}
+  .btn.gold{background:var(--gold);color:#fff}
+  /* kutitë */
+  .boxes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--paper)}
+  .bx{padding:40px 26px 44px;text-align:center;border-right:1px solid var(--line)}
+  .bx:last-child{border-right:0}
+  .bx .im{height:200px;display:flex;align-items:center;justify-content:center}
+  .bx .im img{max-height:100%;mix-blend-mode:multiply}
+  .bx h2{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:1.5px;margin-top:26px}
+  .bx p{color:var(--soft);font-size:15px;margin-top:6px}
+  /* si porosit */
+  .steps{display:grid;gap:18px}
+  .st{display:grid;grid-template-columns:90px 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);padding:26px 30px}
+  .st .n{font-family:var(--serif);font-size:64px;color:var(--gold);line-height:1}
+  .st h2{font-family:var(--serif);font-weight:600;font-size:34px}
+  .st p{color:var(--soft);margin-top:4px}
+  .band{margin-top:30px;background:var(--brown);color:var(--cream);text-align:center;padding:34px 20px;outline:1px solid rgba(205,179,134,.5);outline-offset:-10px}
+  .band i{font-family:var(--serif);font-size:32px;display:block;margin-top:8px}
+  /* biznese */
+  .biz{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .biz ul{list-style:none;margin:20px 0 34px}
+  .biz li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;font-size:16px}
+  .biz li:before{content:"—";color:var(--gold)}
+  .biz .pic{aspect-ratio:4/4.6;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:12px;letter-spacing:3px;text-align:center;padding:20px;background:var(--paper)}
+  .center{text-align:center}
+
+  /* ---------- telefon ---------- */
+  @media(max-width:760px){
+    .hd .in{height:70px;padding:0 18px}.hd .logo{height:38px}
+    .burger{display:block}
+    .hd .dm{display:none}
+    .links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:6px 0 14px;box-shadow:0 20px 30px rgba(58,20,12,.08)}
+    .hd.open .links{display:flex}
+    .links a{display:block;padding:15px 24px;font-size:14px}.links a:after{display:none}
+    .hero{grid-template-columns:1fr;gap:50px;padding:40px 22px 60px}
+    .hero h1{font-size:46px}
+    .hero .acts .btn{flex:1;justify-content:center}
+    .strip .in{grid-template-columns:1fr}.strip .p{border-right:0;border-bottom:1px solid var(--line);padding:20px}.strip .p:last-child{border-bottom:0}
+    .ct{grid-template-columns:1fr}
+    .hlogo{width:220px}.tag{font-size:21px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+    .tile{min-height:122px;padding:18px 16px}
+    .tile .t{font-size:25px}.tile .d{font-size:12.5px}
+    .tile .ar{right:14px;top:22px;bottom:auto;width:26px}
+    .tile.big .t{font-size:32px}
+    .tile.big img{width:48%}
+    .cta{font-size:12.5px;padding:18px}
+    .bar .in{height:64px;padding:0 14px}.bar .logo{height:32px}
+    .back span{display:none}.bar .dm{padding:9px 12px;font-size:11px}
+    .viewer{padding:20px 14px 30px}
+    .nav{width:42px;height:42px;top:auto;bottom:-70px;transform:none}
+    .prev{left:calc(50% - 60px)}.next{right:calc(50% - 60px)}
+    .dots{margin-top:86px}
+    .thumbs{display:none}
+    .page{padding:40px 18px 60px}
+    .ph h1{font-size:40px}
+    .row{grid-template-columns:1fr 46%;gap:10px;padding:20px 0}
+    .row h2{font-size:28px}.row .no{font-size:16px}.row p{font-size:13.5px}
+    .row .ln{width:50px;margin:10px 0 8px}
+    .row img{width:100%;height:150px}
+    .boxes{grid-template-columns:1fr}
+    .bx{border-right:0;border-bottom:1px solid var(--line)}.bx:last-child{border-bottom:0}
+    .st{grid-template-columns:60px 1fr;padding:20px}.st .n{font-size:48px}.st h2{font-size:26px}
+    .biz{grid-template-columns:1fr;gap:30px}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arr" viewBox="0 0 34 10"><line x1="0" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="1.3"/><polyline points="27,1 32,5 27,9" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="arl" viewBox="0 0 34 10"><line x1="2" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.3"/><polyline points="7,1 2,5 7,9" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="chl" viewBox="0 0 20 20"><polyline points="13,3 6,10 13,17" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="chr" viewBox="0 0 20 20"><polyline points="7,3 14,10 7,17" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<header class="hd" id="hd">
+  <div class="in">
+    <a href="#home"><img class="logo" src="img/logo_dark.png" alt="B Sweet"></a>
+    <nav><ul class="links" id="links">
+      <li><a href="#home">Kreu</a></li>
+      <li><a href="#menu">Menuja</a></li>
+      <li><a href="#porosit">Porosit</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul></nav>
+    <a class="dm" href="https://instagram.com/bsweet.al" target="_blank">Porosit në DM</a>
+    <button class="burger" id="burger" aria-label="Menuja"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- ===================== KREU ===================== -->
+<main id="home" class="view">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Turkish Delights · Punuar me dorë</div>
+      <h1>Llokum artizanal,<br><em>dhuratë që mbahet mend</em></h1>
+      <div class="rule"></div>
+      <p>Zgjidh kutinë, zgjidh shijet dhe na shkruaj në DM. Dërgesa brenda 1 dite në gjithë Shqipërinë.</p>
+      <div class="acts">
+        <a class="btn" href="#menu">Shiko menunë <svg width="34" height="10"><use href="#arr"/></svg></a>
+        <a class="btn line" href="#porosit">Si të porosisësh</a>
+      </div>
+    </div>
+    <div class="pic"><img src="img/hero_krishtlindje.jpg" alt="Kuti dhuratë B Sweet për festat"></div>
+  </div>
+  <div class="strip"><div class="in">
+    <div class="p"><b>Punuar me dorë</b><span>Çdo rrotull përgatitet me kujdes</span></div>
+    <div class="p"><b>Kuti dhuratë</b><span>E bardhë, me kapak transparent dhe ar</span></div>
+    <div class="p"><b>Dërgesë 1 ditë</b><span>Në Tiranë dhe në gjithë Shqipërinë</span></div>
+  </div></div>
+</main>
+
+<!-- ===================== MENUJA ===================== -->
+<section id="menu" class="view">
+  <div class="page" id="shijet-list">
+    <div class="ph"><div class="eyebrow">Menuja</div><h1>Shijet tona</h1><div class="rule"></div></div>
+    <div class="row"><div><div class="no">01</div><h2>KADAIF</h2><div class="ln"></div><p>Kadaif, krem fëstëku dhe çokollatë</p></div><img src="img/dubai.jpg" alt=""></div>
+    <div class="row"><div><div class="no">02</div><h2>OREO</h2><div class="ln"></div><p>Krem i bardhë me copa Oreo</p></div><img src="img/oreo.jpg" alt=""></div>
+    <div class="row"><div><div class="no">03</div><h2>FËSTËK</h2><div class="ln"></div><p>Fëstëk i grirë me krem të bardhë</p></div><img src="img/fistik.jpg" alt=""></div>
+    <div class="row"><div><div class="no">04</div><h2>LOTUS</h2><div class="ln"></div><p>Krem karameli me biskotë Lotus</p></div><img src="img/lotus.jpg" alt=""></div>
+    <div class="row"><div><div class="no">05</div><h2>BAJAME KARAMEL</h2><div class="ln"></div><p>Bajame të karamelizuara</p></div><img src="img/bajame.jpg" alt=""></div>
+  </div>
+</section>
+
+<!-- ===================== KUTITË ===================== -->
+<section id="kutite" class="view">
+  <div class="page">
+    <div class="ph"><div class="eyebrow">Hapi 1</div><h1>Zgjidh kutinë</h1><div class="rule"></div><p>Kuti e bardhë me kapak transparent dhe shkrimin B SWEET në ar. E gatshme ose me shijet e tua.</p></div>
+    <div class="boxes">
+      <div class="bx"><div class="im"><img src="img/box_m_hd3.png" style="height:170px" alt=""></div><h2>BOX M</h2><p>Për një vizitë ose një dhuratë të vogël</p></div>
+      <div class="bx"><div class="im"><img src="img/box_l_hd3.png" style="height:190px" alt=""></div><h2>BOX L</h2><p>Për familjen dhe festat</p></div>
+      <div class="bx"><div class="im"><img src="img/box_xl_hd3.png" style="height:190px" alt=""></div><h2>BOX XL</h2><p>Për raste të veçanta</p></div>
+    </div>
+    <div class="center" style="margin-top:40px"><a class="btn" href="#menu">Vazhdo te shijet <svg width="34" height="10"><use href="#arr"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===================== SI POROSIT ===================== -->
+<section id="porosit" class="view">
+  <div class="page">
+    <div class="ph"><div class="eyebrow">Shumë e thjeshtë</div><h1>Si të porosisësh</h1><div class="rule"></div></div>
+    <div class="steps">
+      <a class="st" href="#kutite"><div class="n">1</div><div><h2>Zgjidh kutinë</h2><p>BOX M, L ose XL, e gatshme ose sipas dëshirës</p></div></a>
+      <a class="st" href="#menu"><div class="n">2</div><div><h2>Zgjidh shijet</h2><p>Na thuaj cilat shije do dhe sa nga secila</p></div></a>
+      <a class="st" href="https://instagram.com/bsweet.al" target="_blank"><div class="n">3</div><div><h2>Na shkruaj në DM</h2><p>Na dërgo kutinë dhe shijet, ne kujdesemi për të tjerat</p></div></a>
+    </div>
+    <div class="ph" style="margin:60px 0 30px"><div class="eyebrow">Kutitë</div></div>
+    <div class="boxes">
+      <a class="bx" href="#kutite"><div class="im"><img src="img/box_m_hd3.png" style="height:150px" alt=""></div><h2>BOX M</h2></a>
+      <a class="bx" href="#kutite"><div class="im"><img src="img/box_l_hd3.png" style="height:160px" alt=""></div><h2>BOX L</h2></a>
+      <a class="bx" href="#kutite"><div class="im"><img src="img/box_xl_hd3.png" style="height:160px" alt=""></div><h2>BOX XL</h2></a>
+    </div>
+    <div class="band"><div class="eyebrow">Dërgesa brenda 1 dite</div><i>në Tiranë dhe në gjithë Shqipërinë</i></div>
+    <div class="center" style="margin-top:36px"><a class="btn gold" href="https://instagram.com/bsweet.al" target="_blank">Porosit tani në DM</a></div>
+  </div>
+</section>
+
+<!-- ===================== KONTAKT ===================== -->
+<section id="kontakt" class="view">
+  <div class="page">
+    <div class="ph"><div class="eyebrow">Na shkruani</div><h1>Kontakt</h1><div class="rule"></div><p>Na shkruani në DM në Instagram ose na telefononi. Ju përgjigjemi sa më shpejt.</p></div>
+    <div class="ct">
+      <a class="c" href="tel:+355698798555"><div class="eyebrow">Telefon</div><b>069 879 8555</b><span>Na telefononi</span></a>
+      <a class="c" href="https://instagram.com/bsweet.al" target="_blank"><div class="eyebrow">Instagram</div><b>@bsweet.al</b><span>Shkruaj në DM</span></a>
+      <div class="c"><div class="eyebrow">Dërgesa</div><b>Brenda 1 dite</b><span>Në Tiranë dhe në gjithë Shqipërinë</span></div>
+      <div class="c"><div class="eyebrow">Biznese</div><b>Porosi të mëdha</b><span>Dhurata për klientë dhe staf</span></div>
+    </div>
+    <div class="center" style="margin-top:40px"><a class="btn gold" href="https://instagram.com/bsweet.al" target="_blank">Hap Instagram-in <svg width="34" height="10"><use href="#arr"/></svg></a></div>
+  </div>
+</section>
+
+<footer>© 2026 B Sweet · Turkish Delights · @bsweet.al · <a href="tel:+355698798555">069 879 8555</a></footer>
+
+<script>
+  // shiriti lart në çdo nënfaqe
+  const hd=document.getElementById('hd');
+  document.getElementById('burger').onclick=()=>hd.classList.toggle('open');
+
+  // kalimi mes faqeve
+  function show(){
+    let id=(location.hash||'#home').slice(1); if(id==='shijet') id='menu';
+    const v=document.getElementById(id)||document.getElementById('home');
+    document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x===v));
+    const act=v.id==='kutite'?'porosit':v.id;
+    document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+act));
+    hd.classList.remove('open');
+    window.scrollTo(0,0);
+  }
+  addEventListener('hashchange',show); show();
+
+</script>
+</body>
+</html>
