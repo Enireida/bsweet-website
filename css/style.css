@@ -90,21 +90,28 @@ picture source{display:none}
 
 /* ---------- 5) Seksionet ---------- */
 /* Kreu */
-.hero{max-width:var(--wrap);margin:0 auto;padding:110px 32px 100px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:72px;line-height:1.02;margin-top:18px}
-.hero h1 em{font-style:italic;font-weight:500;color:var(--gold-large)}
-.hero .rule{margin:24px 0}
-.hero .lead{color:var(--soft);font-size:18px;font-weight:300;max-width:470px;line-height:1.6}
-.hero .acts{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
-.hero .pic{position:relative;isolation:isolate}
-.hero .pic img{width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px rgba(58,20,12,.16)}
-.hero .pic::before{content:"";position:absolute;inset:-20px 20px 20px -20px;border:1px solid var(--line);z-index:-1}
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.strip ul{max-width:var(--wrap);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
-.strip li{padding:30px 20px;text-align:center;border-right:1px solid var(--line)}
-.strip li:last-child{border-right:0}
-.strip b{display:block;font-family:var(--serif);font-size:25px;font-weight:600}
-.strip span{font-size:14.5px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 87px);min-height:600px;max-height:900px;background:var(--brown);color:var(--cream)}
+.hero .pic{order:2;min-height:0}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+/* teksti nis në të njëjtën vijë me logon */
+.hero .txt{align-self:center;padding:40px 48px 40px max(32px,calc((100vw - var(--wrap))/2 + 32px))}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(76px,9vw,136px);line-height:.88;letter-spacing:-.02em;max-width:4.4em}
+.hero .lead{font-size:19px;line-height:1.6;max-width:25em;margin-top:34px}
+.hero .acts{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+.hero .btn.line{color:var(--cream);border-color:var(--line)}
+.hero .btn.line:hover,.hero .btn.gold:hover{background:var(--cream);color:var(--brown)}
+.hero .btn:focus-visible{outline-color:var(--cream)}
+.kafe{max-width:var(--wrap);margin:0 auto;padding:110px 32px;display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:center}
+/* dy foto me të njëjtën lartësi: gjerësia ndahet sipas përmasave të secilës */
+.duo{display:flex;gap:16px;min-width:0}
+.duo img{width:0;min-width:0}
+.duo .f-kafe{flex:1000 1 0;aspect-ratio:1000/1079}
+.duo .f-pema{flex:863 1 0;aspect-ratio:4/5}
+.kafe h2{font-family:var(--serif);font-weight:600;font-size:50px;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.kafe p{text-wrap:balance;color:var(--soft);font-size:18px;margin-top:18px}
+.kafe dl{margin-top:44px;display:grid;gap:22px}
+.kafe dt{font-variant-numeric:lining-nums;font-family:var(--serif);font-size:26px;font-weight:600;line-height:1.2}
+.kafe dd{color:var(--soft);font-size:16px}
 
 /* Menuja — lista e shijeve */
 .flavours{list-style:none}
@@ -156,6 +163,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 /* ---------- 6) Tablet dhe telefon ---------- */
 @media (min-width:761px) and (max-width:960px){
   .hd .in{gap:20px;padding:0 24px}.hd .logo{height:58px}.links{gap:22px}
+  .hero{max-height:620px}.hero .txt{padding-right:28px}.hero .pic img{object-position:70% 70%}
+  .kafe{grid-template-columns:1fr;gap:44px;padding:70px 32px}.kafe h2{font-size:46px}.duo{order:-1}
 }
 @media (max-width:760px){
   .hd .in{height:70px;padding:0 18px}.hd .logo{height:52px}
@@ -165,10 +174,16 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .hd.open .links{display:flex}
   .no-js .links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;border:0;padding:0}
   .links a{display:block;padding:15px 24px;font-size:14px}.links a::after{display:none}
-  .hero{grid-template-columns:1fr;gap:50px;padding:40px 22px 60px}
-  .hero h1{font-size:46px}
-  .hero .acts .btn{flex:1;justify-content:center}
-  .strip ul{grid-template-columns:1fr}.strip li{border-right:0;border-bottom:1px solid var(--line);padding:20px}.strip li:last-child{border-bottom:0}
+  .hero{grid-template-columns:1fr;height:auto;min-height:0;max-height:none}
+  .hero .pic{order:0;height:44svh;min-height:280px}
+  .hero .txt{padding:30px 22px 44px}
+  .hero h1{font-size:clamp(56px,18vw,84px)}
+  .hero .lead{font-size:17px;margin-top:20px}
+  .hero .acts{margin-top:26px;gap:10px}
+  .hero .acts .btn{flex:1;justify-content:center;padding:16px 12px;white-space:nowrap}
+  .kafe{grid-template-columns:1fr;gap:44px;padding:56px 22px 64px}
+  .kafe h2{font-size:42px}
+  .duo{order:-1;gap:8px}
   .page{padding:40px 18px 60px}
   .ph .title{font-size:40px}
   .row{grid-template-columns:1fr 46%;gap:10px;padding:20px 0}

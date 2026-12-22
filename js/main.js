@@ -6,7 +6,7 @@
 (() => {
   /** Faqet e lejuara: çdo hash tjetër çon te Kreu. */
   const VIEWS = Object.freeze({
-    home:    { title: 'B Sweet — Llokum artizanal, punuar me dorë', nav: 'home' },
+    home:    { title: 'B Sweet — Llokum autentik turk, punuar me dorë', nav: 'home' },
     menu:    { title: 'Menu — B Sweet',              nav: 'menu' },
     kutite:  { title: 'Kutitë — B Sweet',            nav: 'porosit' },
     porosit: { title: 'Si të porosisësh — B Sweet',  nav: 'porosit' },
