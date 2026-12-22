@@ -90,10 +90,14 @@ picture source{display:none}
 
 /* ---------- 5) Seksionet ---------- */
 /* Kreu */
-.hero{padding:104px 32px 24px;text-align:center}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(60px,8.4vw,124px);line-height:.98;letter-spacing:-.015em}
-.hero .lead{color:var(--soft);font-size:19px;line-height:1.6;max-width:32em;margin:26px auto 0;text-wrap:balance}
-.hero .acts{display:flex;justify-content:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+/* banner i gjerë: rrotullat majtas, teksti djathtas mbi sfondin e zbrazët të fotos */
+.hero{position:relative;height:clamp(420px,41.7vw,860px);background:#E7D4BB;display:flex;align-items:center;justify-content:flex-end;padding:0 max(32px,calc((100vw - var(--wrap))/2 + 32px))}
+.hero .pic{position:absolute;inset:0}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.hero .txt{position:relative;text-align:right;max-width:44vw}
+.hero h1{max-width:6em;margin-left:auto;font-family:var(--serif);font-weight:600;font-size:clamp(46px,6.2vw,104px);line-height:.98;letter-spacing:-.01em}
+.hero .lead{color:var(--brown);font-size:clamp(16px,1.3vw,20px);line-height:1.6;max-width:25em;margin:22px 0 0 auto;text-wrap:balance}
+.hero .acts{display:flex;justify-content:flex-end;gap:14px;margin-top:32px;flex-wrap:wrap}
 .kafe{max-width:var(--wrap);margin:0 auto;padding:110px 32px;display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:center}
 /* dy foto me të njëjtën lartësi: gjerësia ndahet sipas përmasave të secilës */
 .duo{display:flex;gap:16px;min-width:0}
@@ -166,9 +170,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .hd.open .links{display:flex}
   .no-js .links{display:flex;position:static;flex-direction:row;flex-wrap:wrap;box-shadow:none;border:0;padding:0}
   .links a{display:block;padding:15px 24px;font-size:14px}.links a::after{display:none}
-  .hero{padding:52px 22px 0}
-  .hero h1{font-size:clamp(54px,17vw,76px)}
-  .hero .lead{font-size:17px;margin-top:18px}
+  .hero{display:block;height:auto;padding:0}
+  .hero .pic{position:static}
+  .hero .pic img{height:auto;aspect-ratio:1;-webkit-mask-image:linear-gradient(0deg,transparent,#000 9%);mask-image:linear-gradient(0deg,transparent,#000 9%)}
+  .hero .txt{max-width:none;text-align:center;padding:0 22px 36px}
+  .hero h1{margin:0 auto;font-size:clamp(50px,15.5vw,72px)}
+  .hero .lead{font-size:17px;margin:16px auto 0}
   .hero .acts{margin-top:26px;gap:10px}
   .hero .acts .btn{flex:1;justify-content:center;padding:16px 12px;white-space:nowrap}
   .kafe{grid-template-columns:1fr;gap:44px;padding:56px 22px 64px}
