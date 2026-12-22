@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Siguria: GitHub Pages nuk lejon header-a HTTP të personalizuar, prandaj politika vendoset këtu.
-     Vetëm skedarë nga i njëjti domain + fontet e Google. Asnjë script inline, asnjë formular. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+     Vetëm skedarë nga i njëjti domain (edhe fontet). Asnjë script inline, asnjë formular. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <title>B Sweet — Llokum artizanal, punuar me dorë</title>
@@ -27,11 +27,10 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <script src="js/boot.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant-garamond-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="preload" as="image" href="img/kreu-krishtlindje.jpg" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="img/kreu-krishtlindje.webp" fetchpriority="high">
 <script src="js/main.js" defer></script>
 
 <script type="application/ld+json">
@@ -61,7 +60,7 @@
     <nav aria-label="Menuja kryesore">
       <ul class="links" id="links">
         <li><a href="#home">Kreu</a></li>
-        <li><a href="#menu">Menuja</a></li>
+        <li><a href="#menu">Menu</a></li>
         <li><a href="#porosit">Porosit</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
@@ -86,7 +85,7 @@
         <a class="btn line" href="#porosit">Si të porosisësh</a>
       </div>
     </div>
-    <div class="pic"><img src="img/kreu-krishtlindje.jpg" width="720" height="900" fetchpriority="high" alt="Kuti B Sweet me llokum fëstëku, Oreo dhe Lotus, e lidhur me fjongo, para një peme Krishtlindjesh"></div>
+    <div class="pic"><picture><source type="image/webp" srcset="img/kreu-krishtlindje.webp"><img src="img/kreu-krishtlindje.jpg" width="720" height="900" fetchpriority="high" alt="Kuti B Sweet me llokum fëstëku, Oreo dhe Lotus, e lidhur me fjongo, para një peme Krishtlindjesh"></picture></div>
   </div>
   <div class="strip">
     <ul>
@@ -100,13 +99,13 @@
 <!-- ===================== MENUJA ===================== -->
 <section id="menu" class="view" aria-labelledby="t-menu">
   <div class="page">
-    <div class="ph"><p class="eyebrow">Menuja</p><h2 class="title" id="t-menu" data-view-title tabindex="-1">Shijet tona</h2><div class="rule" aria-hidden="true"></div></div>
+    <div class="ph"><p class="eyebrow">Menu</p><h2 class="title" id="t-menu" data-view-title tabindex="-1">Shijet tona</h2><div class="rule" aria-hidden="true"></div></div>
     <ol class="flavours">
-      <li class="row"><div><div class="no" aria-hidden="true">01</div><h3>Kadaif</h3><div class="ln" aria-hidden="true"></div><p>Kadaif, krem fëstëku dhe çokollatë</p><p class="alg">Përmban: gluten, arra (fëstëk), qumësht, soje</p></div><img src="img/shija-kadaif.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi me kadaif dhe feta me fëstëk e çokollatë"></li>
-      <li class="row"><div><div class="no" aria-hidden="true">02</div><h3>Oreo</h3><div class="ln" aria-hidden="true"></div><p>Krem i bardhë me copa Oreo</p><p class="alg">Përmban: gluten, qumësht, soje</p></div><img src="img/shija-oreo.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi e veshur me Oreo, me feta me krem të bardhë"></li>
-      <li class="row"><div><div class="no" aria-hidden="true">03</div><h3>Fëstëk</h3><div class="ln" aria-hidden="true"></div><p>Fëstëk i grirë me krem të bardhë</p><p class="alg">Përmban: arra (fëstëk), qumësht</p></div><img src="img/shija-festek.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi e veshur me fëstëk të grirë, me feta"></li>
-      <li class="row"><div><div class="no" aria-hidden="true">04</div><h3>Lotus</h3><div class="ln" aria-hidden="true"></div><p>Krem karameli me biskotë Lotus</p><p class="alg">Përmban: gluten, qumësht, soje</p></div><img src="img/shija-lotus.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi Lotus me spirale karameli, me feta"></li>
-      <li class="row"><div><div class="no" aria-hidden="true">05</div><h3>Bajame Karamel</h3><div class="ln" aria-hidden="true"></div><p>Bajame të karamelizuara</p><p class="alg">Përmban: arra (bajame), qumësht</p></div><img src="img/shija-bajame-karamel.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi e veshur me bajame të karamelizuara, me feta"></li>
+      <li class="row"><div><div class="no" aria-hidden="true">01</div><h3>Kadaif</h3><div class="ln" aria-hidden="true"></div><p>Kadaif, krem fëstëku dhe çokollatë</p><p class="alg">Përmban: gluten, arra (fëstëk), qumësht, soje</p></div><picture><source type="image/webp" srcset="img/shija-kadaif.webp"><img src="img/shija-kadaif.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi me kadaif dhe feta me fëstëk e çokollatë"></picture></li>
+      <li class="row"><div><div class="no" aria-hidden="true">02</div><h3>Oreo</h3><div class="ln" aria-hidden="true"></div><p>Krem i bardhë me copa Oreo</p><p class="alg">Përmban: gluten, qumësht, soje</p></div><picture><source type="image/webp" srcset="img/shija-oreo.webp"><img src="img/shija-oreo.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi e veshur me Oreo, me feta me krem të bardhë"></picture></li>
+      <li class="row"><div><div class="no" aria-hidden="true">03</div><h3>Fëstëk</h3><div class="ln" aria-hidden="true"></div><p>Fëstëk i grirë me krem të bardhë</p><p class="alg">Përmban: arra (fëstëk), qumësht</p></div><picture><source type="image/webp" srcset="img/shija-festek.webp"><img src="img/shija-festek.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi e veshur me fëstëk të grirë, me feta"></picture></li>
+      <li class="row"><div><div class="no" aria-hidden="true">04</div><h3>Lotus</h3><div class="ln" aria-hidden="true"></div><p>Krem karameli me biskotë Lotus</p><p class="alg">Përmban: gluten, qumësht, soje</p></div><picture><source type="image/webp" srcset="img/shija-lotus.webp"><img src="img/shija-lotus.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi Lotus me spirale karameli, me feta"></picture></li>
+      <li class="row"><div><div class="no" aria-hidden="true">05</div><h3>Bajame Karamel</h3><div class="ln" aria-hidden="true"></div><p>Bajame të karamelizuara</p><p class="alg">Përmban: arra (bajame), qumësht</p></div><picture><source type="image/webp" srcset="img/shija-bajame-karamel.webp"><img src="img/shija-bajame-karamel.jpg" width="760" height="760" loading="lazy" decoding="async" alt="Rrotull llokumi e veshur me bajame të karamelizuara, me feta"></picture></li>
     </ol>
     <p class="alg-note">Të gjitha shijet mund të përmbajnë gjurmë kikirikësh. Nëse keni alergji, <a href="https://ig.me/m/bsweet.al" target="_blank" rel="noopener noreferrer">na shkruani në DM</a> para porosisë.</p>
   </div>
@@ -117,9 +116,9 @@
   <div class="page">
     <div class="ph"><p class="eyebrow">Hapi 1</p><h2 class="title" id="t-kutite" data-view-title tabindex="-1">Zgjidh kutinë</h2><div class="rule" aria-hidden="true"></div><p class="lead">Kuti e bardhë me kapak transparent dhe shkrimin B SWEET në ar. E gatshme ose me shijet e tua.</p></div>
     <ul class="boxes">
-      <li class="bx"><div class="im"><img class="h-m" src="img/kuti-m.jpg" width="640" height="628" loading="lazy" decoding="async" alt="BOX M me rrotulla llokumi"></div><h3>BOX M</h3><p>Për një vizitë ose një dhuratë të vogël</p></li>
-      <li class="bx"><div class="im"><img class="h-l" src="img/kuti-l.jpg" width="640" height="414" loading="lazy" decoding="async" alt="BOX L me rrotulla llokumi"></div><h3>BOX L</h3><p>Për familjen dhe festat</p></li>
-      <li class="bx"><div class="im"><img class="h-l" src="img/kuti-xl.jpg" width="640" height="336" loading="lazy" decoding="async" alt="BOX XL me rrotulla llokumi"></div><h3>BOX XL</h3><p>Për raste të veçanta</p></li>
+      <li class="bx"><div class="im"><picture><source type="image/webp" srcset="img/kuti-m.webp"><img class="h-m" src="img/kuti-m.jpg" width="640" height="628" loading="lazy" decoding="async" alt="BOX M me rrotulla llokumi"></picture></div><h3>BOX M</h3><p>Për një vizitë ose një dhuratë të vogël</p></li>
+      <li class="bx"><div class="im"><picture><source type="image/webp" srcset="img/kuti-l.webp"><img class="h-l" src="img/kuti-l.jpg" width="640" height="414" loading="lazy" decoding="async" alt="BOX L me rrotulla llokumi"></picture></div><h3>BOX L</h3><p>Për familjen dhe festat</p></li>
+      <li class="bx"><div class="im"><picture><source type="image/webp" srcset="img/kuti-xl.webp"><img class="h-l" src="img/kuti-xl.jpg" width="640" height="336" loading="lazy" decoding="async" alt="BOX XL me rrotulla llokumi"></picture></div><h3>BOX XL</h3><p>Për raste të veçanta</p></li>
     </ul>
     <p class="box-note">Në çdo kuti mund t'i përzieni shijet si të doni.</p>
     <div class="center mt-40"><a class="btn" href="#menu">Vazhdo te shijet <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
@@ -137,9 +136,9 @@
     </ol>
     <div class="ph sub"><h3 class="eyebrow">Kutitë</h3></div>
     <ul class="boxes">
-      <li><a class="bx" href="#kutite"><span class="im"><img class="h-s" src="img/kuti-m.jpg" width="640" height="628" loading="lazy" decoding="async" alt=""></span><h3>BOX M</h3></a></li>
-      <li><a class="bx" href="#kutite"><span class="im"><img class="h-s" src="img/kuti-l.jpg" width="640" height="414" loading="lazy" decoding="async" alt=""></span><h3>BOX L</h3></a></li>
-      <li><a class="bx" href="#kutite"><span class="im"><img class="h-s" src="img/kuti-xl.jpg" width="640" height="336" loading="lazy" decoding="async" alt=""></span><h3>BOX XL</h3></a></li>
+      <li><a class="bx" href="#kutite"><span class="im"><picture><source type="image/webp" srcset="img/kuti-m.webp"><img class="h-s" src="img/kuti-m.jpg" width="640" height="628" loading="lazy" decoding="async" alt=""></picture></span><h4>BOX M</h4></a></li>
+      <li><a class="bx" href="#kutite"><span class="im"><picture><source type="image/webp" srcset="img/kuti-l.webp"><img class="h-s" src="img/kuti-l.jpg" width="640" height="414" loading="lazy" decoding="async" alt=""></picture></span><h4>BOX L</h4></a></li>
+      <li><a class="bx" href="#kutite"><span class="im"><picture><source type="image/webp" srcset="img/kuti-xl.webp"><img class="h-s" src="img/kuti-xl.jpg" width="640" height="336" loading="lazy" decoding="async" alt=""></picture></span><h4>BOX XL</h4></a></li>
     </ul>
     <div class="band"><p class="eyebrow">Dërgesa brenda 1 dite</p><p class="big">në Tiranë dhe në gjithë Shqipërinë</p></div>
     <div class="center mt-40"><a class="btn gold" href="https://ig.me/m/bsweet.al" target="_blank" rel="noopener noreferrer">Porosit tani në DM</a></div>

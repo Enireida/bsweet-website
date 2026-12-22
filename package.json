@@ -1,0 +1,11 @@
+{
+  "name": "bsweet-website",
+  "private": true,
+  "description": "Website statik i B Sweet. Varësitë janë vetëm për testet; faqja vetë nuk ka asnjë.",
+  "scripts": {
+    "test": "node tests/smoke.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "25.19.0"
+  }
+}

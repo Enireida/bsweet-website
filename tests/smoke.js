@@ -1,7 +1,8 @@
-// Teste automatike për website-in (pa varësi të reja: përdor Node + puppeteer-core ekzistues).
+// Teste automatike për website-in (Node + puppeteer-core; nisen edhe në GitHub, .github/workflows/tests.yml).
 //
 // Si ta nisësh:
-//   PUPPETEER_PATH=<rruga te puppeteer-core> BROWSER_EXE=<rruga te Chrome> node tests/smoke.js
+//   npm ci   (vetëm herën e parë)
+//   BROWSER_EXE=<rruga te Chrome> npm test
 //
 // Ngre një server lokal që imiton GitHub Pages (faqja nën /bsweet-website/, 404.html për adresa të panjohura)
 // dhe kontrollon: gabime në console / shkelje CSP, imazhe që nuk ngarkohen, lidhje të prishura,
@@ -16,7 +17,7 @@ const puppeteer = require(process.env.PUPPETEER_PATH || 'puppeteer-core');
 const ROOT = path.resolve(__dirname, '..');
 const BASE = '/bsweet-website/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.xml': 'application/xml', '.txt': 'text/plain' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 function startServer() {
   const server = http.createServer((req, res) => {
@@ -47,13 +48,17 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const server = await startServer();
   const origin = `http://127.0.0.1:${server.address().port}`;
   const site = origin + BASE;
-  const browser = await puppeteer.launch({ executablePath: process.env.BROWSER_EXE, headless: true });
+  const browser = await puppeteer.launch({ executablePath: process.env.BROWSER_EXE, headless: true,
+    // vetëm në GitHub Actions: Ubuntu atje nuk e lejon sandbox-in e Chrome (hapet vetëm faqja jonë lokale)
+    args: process.env.CI ? ['--no-sandbox'] : [] });
 
   try {
     const page = await browser.newPage();
     const problems = [];
     page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') problems.push(m.text()); });
     page.on('pageerror', (e) => problems.push(e.message));
+    const external = new Set();
+    page.on('request', (r) => { if (/^https?:/.test(r.url()) && !r.url().startsWith(origin)) external.add(new URL(r.url()).host); });
     page.on('requestfailed', (r) => problems.push('request failed: ' + r.url()));
     page.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(origin)) problems.push(`${r.status()} ${r.url()}`); });
 
@@ -62,25 +67,37 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.goto(site, { waitUntil: 'networkidle0' });
 
     const views = await page.$$eval('.view', (els) => els.map((e) => e.id));
+    const notWebp = [];
     for (const id of views) {
       await page.goto(site + '#' + id, { waitUntil: 'networkidle0' });
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
       const info = await page.evaluate((viewId) => {
         const visible = [...document.querySelectorAll('.view')].filter((v) => getComputedStyle(v).display !== 'none');
         const imgs = [...document.querySelectorAll('#' + viewId + ' img')];
-        imgs.forEach((i) => { i.loading = 'eager'; });
         return { visible: visible.map((v) => v.id), title: document.title, imgCount: imgs.length };
       }, id);
-      // pret derisa çdo imazh të jetë ngarkuar vërtet (deri në 8 s), jo një kohë fikse;
+      // kalon te çdo foto si një vizitor (fotot "lazy" ngarkohen kur afrohen në ekran) dhe pret ngarkimin real;
       // një imazh "lazy" që s'ka nisur ende mund të ketë complete=true por naturalWidth=0
-      await page.waitForFunction((viewId) => [...document.querySelectorAll('#' + viewId + ' img')].every((i) => i.complete && i.naturalWidth > 0),
-        { timeout: 8000 }, id).catch(() => {});
+      for (const img of await page.$$('#' + id + ' img')) {
+        await img.evaluate((i) => i.scrollIntoView({ block: 'center' }));
+        await page.waitForFunction((i) => i.complete && i.naturalWidth > 0, { timeout: 8000, polling: 50 }, img).catch(() => {});
+      }
+      notWebp.push(...await page.$$eval('#' + id + ' picture img', (is) => is.filter((i) => !i.currentSrc.endsWith('.webp')).map((i) => i.src)));
       const broken = await page.$$eval(`#${id} img`, (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
       check(`faqja #${id} shfaqet vetëm ajo`, info.visible.length === 1 && info.visible[0] === id, info.visible.join(','));
       check(`faqja #${id} imazhet ngarkohen (${info.imgCount})`, broken.length === 0, broken.join(', '));
     }
 
     await page.goto(site, { waitUntil: 'networkidle0' });
+    // fontet dhe fotot vijnë nga vetë website-i
+    const fonts = await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/['"]/g, '')); });
+    check('fontet e brendit ngarkohen nga website-i', fonts.includes('Cormorant Garamond') && fonts.includes('Jost'), [...new Set(fonts)].join(', '));
+    check('fotot shërbehen në WebP në çdo faqe', notWebp.length === 0, notWebp.join(', '));
+    const skipped = await page.evaluate(() => [...document.querySelectorAll('.view')].flatMap((v) => {
+      const levels = [...v.querySelectorAll('h1,h2,h3,h4')].map((h) => Number(h.tagName[1]));
+      return levels.some((l, i) => i > 0 && l > levels[i - 1] + 1) ? [v.id] : [];
+    }));
+    check('nivelet e titujve pa kapërcime', skipped.length === 0, skipped.join(', '));
     const h1Count = await page.$$eval('h1', (h) => h.length);
     check('vetëm një <h1> në faqe', h1Count === 1, String(h1Count));
     const altMissing = await page.$$eval('img', (imgs) => imgs.filter((i) => !i.hasAttribute('alt')).map((i) => i.src));
@@ -225,6 +242,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
       check(`${f} ekziston`, r.status() === 200);
     }
 
+    check('asnjë kërkesë te palë të treta', external.size === 0, [...external].join(', '));
     check('pa gabime në console / CSP / rrjet', real.length === 0, real.slice(0, 5).join(' | '));
   } finally {
     await browser.close();
