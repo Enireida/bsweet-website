@@ -86,6 +86,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check('çdo lidhje e brendshme ka destinacion', hashTargets.length === 0, hashTargets.join(', '));
     const unsafeBlank = await page.$$eval('a[target="_blank"]', (as) => as.filter((a) => !/noopener/.test(a.rel)).map((a) => a.href));
     check('lidhjet target=_blank kanë rel=noopener', unsafeBlank.length === 0, unsafeBlank.join(', '));
+    // çdo buton që thotë "DM" hap bisedën direkte; "Hap Instagram-in" hap profilin
+    const dmLinks = await page.$$eval('a', (as) => as.filter((a) => /\bDM/.test(a.textContent)).map((a) => a.getAttribute('href')));
+    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 4 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
     const inlineStyles = await page.$$eval('[style]', (els) => els.length);
     check('pa atribute style inline (CSP)', inlineStyles === 0, String(inlineStyles));
     const inlineScripts = await page.$$eval('script:not([src])', (s) => s.filter((x) => x.type !== 'application/ld+json').length);

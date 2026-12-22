@@ -20,6 +20,8 @@ _burime/          origjinalet e imazheve (NUK publikohen, janë në .gitignore)
 
 **Pse statik, pa framework dhe pa backend:** website-i shfaq vetëm informacion. Nuk ka formularë, llogari, databazë apo pagesa. Një faqe statike nuk ka server për t'u sulmuar, nuk ka çfarë të vjedhë dhe nuk ka varësi që duhen përditësuar. Hostimi është falas. React, build tools apo TypeScript do të shtonin kompleksitet pa asnjë përfitim këtu.
 
+**Lidhjet e Instagram-it:** çdo buton që thotë "DM" hap `https://ig.me/m/bsweet.al`, lidhjen zyrtare të Instagram-it që hap direkt bisedën. "Hap Instagram-in" dhe JSON-LD tregojnë profilin.
+
 **Navigimi:** `main.js` lexon `location.hash` dhe e krahason me një listë të mbyllur faqesh (`VIEWS`). Çdo vlerë tjetër çon te Kreu. Kodi nuk shkruan kurrë HTML nga hash-i dhe nuk përdor `innerHTML`.
 
 **Pa JavaScript:** CSS-ja i fsheh faqet vetëm kur `<html>` ka klasën `js`. Nëse JS nuk ngarkohet, të gjitha faqet shfaqen njëra pas tjetrës dhe lidhjet e menusë bëhen lidhje brenda faqes.
@@ -64,7 +66,7 @@ $env:BROWSER_EXE="C:\Users\reida\AppData\Local\ms-playwright\chromium_headless_s
 node tests/smoke.js
 ```
 
-39 kontrolle: kontrasti i tekstit, stili i njëjtë i etiketave, lidhja "Kalo te përmbajtja", mbyllja e menusë në telefon, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
+40 kontrolle: lidhjet e DM-së, kontrasti i tekstit, stili i njëjtë i etiketave, lidhja "Kalo te përmbajtja", mbyllja e menusë në telefon, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
 
 ## Publikimi
 
