@@ -8,6 +8,9 @@
 :root{
   --cream:#F6EFE6; --paper:#FBF8F3; --brown:#3A140C; --brown-hover:#561f13;
   --soft:#6E4B33; --gold:#B08A4F; --line:#CDB386;
+  /* ari për TEKST (kontrast WCAG AA mbi krem): i vogël ≥4.5:1, i madh ≥3:1.
+     --gold mbetet për vija, kufij dhe sfonde. */
+  --gold-text:#866632; --gold-large:#9A7843;
   --serif:'Cormorant Garamond',Georgia,serif;
   --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
   --wrap:1200px;
@@ -22,7 +25,7 @@ img{display:block;max-width:100%;height:auto}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .center{text-align:center}
 .mt-40{margin-top:40px}
-.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:500}
+.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-text);font-weight:500}
 .rule{width:64px;height:1.5px;background:var(--gold);margin:20px auto}
 
 /* fokusi i dukshëm për tastierë */
@@ -33,7 +36,8 @@ img{display:block;max-width:100%;height:auto}
 
 .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;background:var(--brown);color:var(--cream);font-size:13px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500;transition:background .25s,color .25s}
 .btn:hover{background:var(--brown-hover)}
-.btn.gold{background:var(--gold);color:#fff}
+.btn.gold{background:var(--gold);color:var(--brown)}
+.btn.gold:hover{color:var(--cream)}
 .btn.line{background:none;color:var(--brown);border:1px solid var(--brown)}
 .btn.line:hover{background:var(--brown);color:var(--cream)}
 .btn svg{width:34px;height:10px;flex:none}
@@ -45,7 +49,7 @@ img{display:block;max-width:100%;height:auto}
 .links{display:flex;gap:34px;list-style:none}
 .links a{font-size:13.5px;letter-spacing:2.5px;text-transform:uppercase;padding:8px 0;position:relative;transition:color .2s}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
-.links a:hover,.links a[aria-current="page"]{color:var(--gold)}
+.links a:hover,.links a[aria-current="page"]{color:var(--gold-text)}
 .links a[aria-current="page"]::after{transform:none}
 .hd .dm{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;background:var(--brown);color:var(--cream);padding:13px 20px;white-space:nowrap}
 .hd .dm:hover{background:var(--brown-hover)}
@@ -74,7 +78,7 @@ img{display:block;max-width:100%;height:auto}
 /* Kreu */
 .hero{max-width:var(--wrap);margin:0 auto;padding:110px 32px 100px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .hero h1{font-family:var(--serif);font-weight:600;font-size:72px;line-height:1.02;margin-top:18px}
-.hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold-large)}
 .hero .rule{margin:24px 0}
 .hero .lead{color:var(--soft);font-size:18px;font-weight:300;max-width:470px;line-height:1.6}
 .hero .acts{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
@@ -92,7 +96,7 @@ img{display:block;max-width:100%;height:auto}
 .flavours{list-style:none}
 .row{display:grid;grid-template-columns:1fr 380px;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
-.row .no{font-family:var(--serif);color:var(--gold);font-size:22px;letter-spacing:2px}
+.row .no{font-family:var(--serif);color:var(--gold-text);font-size:22px;letter-spacing:2px}
 .row h3{font-family:var(--serif);font-weight:700;font-size:48px;line-height:1;letter-spacing:1px;margin-top:4px;text-transform:uppercase}
 .row .ln{width:80px;height:1.5px;background:var(--gold);margin:16px 0 12px}
 .row p{color:var(--soft);font-size:17px}
@@ -112,9 +116,10 @@ img{display:block;max-width:100%;height:auto}
 .steps{display:grid;gap:18px;list-style:none}
 .st{display:grid;grid-template-columns:90px 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);padding:26px 30px;transition:border-color .25s}
 .st:hover{border-color:var(--gold)}
-.st .n{font-family:var(--serif);font-size:64px;color:var(--gold);line-height:1}
+.st .n{font-family:var(--serif);font-size:64px;color:var(--gold-large);line-height:1}
 .st h3{font-family:var(--serif);font-weight:600;font-size:34px}
 .st p{color:var(--soft);margin-top:4px}
+.band .eyebrow{color:var(--gold)} /* mbi kafe: ari i çelët ka 5.1:1 */
 .band{margin-top:30px;background:var(--brown);color:var(--cream);text-align:center;padding:34px 20px;outline:1px solid rgba(205,179,134,.5);outline-offset:-10px}
 .band .big{font-family:var(--serif);font-style:italic;font-size:32px;display:block;margin-top:8px}
 

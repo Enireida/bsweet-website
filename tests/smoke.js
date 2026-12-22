@@ -93,7 +93,46 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const csp = await page.$eval('meta[http-equiv="Content-Security-Policy"]', (m) => m.content).catch(() => '');
     check('Content-Security-Policy ekziston', /default-src 'none'/.test(csp));
 
+    // kontrasti i tekstit (WCAG AA): 4.5:1 për tekst normal, 3:1 për tekst të madh
+    const lowContrast = [];
+    for (const id of views) {
+      await page.goto(site + '#' + id, { waitUntil: 'networkidle0' });
+      await page.hover('#links a[href="#kontakt"]').catch(() => {});
+      lowContrast.push(...await page.evaluate(() => {
+        const parse = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+        const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; })
+          .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+        const bgOf = (el) => {
+          for (let e = el; e; e = e.parentElement) {
+            const c = parse(getComputedStyle(e).backgroundColor);
+            if (c.length === 3 || (c.length === 4 && c[3] > 0.5)) return c.slice(0, 3);
+          }
+          return [255, 255, 255];
+        };
+        const out = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const seen = new Set();
+        while (walker.nextNode()) {
+          const el = walker.currentNode.parentElement;
+          if (!walker.currentNode.textContent.trim() || seen.has(el)) continue;
+          seen.add(el);
+          const cs = getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || el.closest('.skip')) continue;
+          const fg = parse(cs.color).slice(0, 3), bg = bgOf(el);
+          const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+          const ratio = (a + 0.05) / (b + 0.05);
+          const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10);
+          const large = size >= 24 || (size >= 18.66 && weight >= 700);
+          if (ratio < (large ? 3 : 4.5)) out.push(`"${el.textContent.trim().slice(0, 25)}" ${ratio.toFixed(2)}`);
+        }
+        return out;
+      }));
+    }
+    check('kontrasti i tekstit WCAG AA', lowContrast.length === 0, [...new Set(lowContrast)].slice(0, 6).join(' | '));
+
     // navigimi me klikim + aria-current + titulli + fokusi
+    await page.goto(site, { waitUntil: 'networkidle0' });
     await page.click('#links a[href="#kontakt"]'); await wait(300);
     const nav = await page.evaluate(() => ({
       hash: location.hash, current: document.querySelector('#links a[aria-current="page"]')?.getAttribute('href'),

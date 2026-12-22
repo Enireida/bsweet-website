@@ -54,6 +54,7 @@ _burime/          origjinalet e imazheve (NUK publikohen, janë në .gitignore)
 - Lidhja "Kalo te përmbajtja", fokus i dukshëm me tastierë, `aria-current` në menu, `aria-expanded` te butoni ☰, Esc mbyll menunë. Pas çdo navigimi fokusi kalon te titulli i faqes.
 - Përshkrime `alt` për çdo foto produkti. Fotot dekorative kanë `alt=""`.
 - `prefers-reduced-motion` i ndalon animacionet.
+- Kontrasti i tekstit plotëson WCAG AA dhe kontrollohet automatikisht në teste. Ari i brendit (`--gold` #B08A4F) përdoret për vija, kufij dhe sfonde. Për tekst përdoren dy nuanca pak më të errëta: `--gold-text` #866632 (4.65:1) për tekstin e vogël dhe `--gold-large` #9A7843 (3.58:1) për titujt e mëdhenj. Butonat e artë kanë tekst kafe (5.1:1).
 
 ## Testet
 
@@ -63,7 +64,7 @@ $env:BROWSER_EXE="C:\Users\reida\AppData\Local\ms-playwright\chromium_headless_s
 node tests/smoke.js
 ```
 
-34 kontrolle: çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
+35 kontrolle: kontrasti i tekstit, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
 
 ## Publikimi
 
