@@ -64,7 +64,7 @@ $env:BROWSER_EXE="C:\Users\reida\AppData\Local\ms-playwright\chromium_headless_s
 node tests/smoke.js
 ```
 
-35 kontrolle: kontrasti i tekstit, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
+39 kontrolle: kontrasti i tekstit, stili i njëjtë i etiketave, lidhja "Kalo te përmbajtja", mbyllja e menusë në telefon, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
 
 ## Publikimi
 

@@ -148,6 +148,20 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const xss = await page.evaluate(() => ({ on: document.querySelector('.view.on')?.id, injected: document.querySelectorAll('img[src="x"]').length }));
     check('hash me HTML nuk injektohet (XSS)', xss.on === 'home' && xss.injected === 0, JSON.stringify(xss));
 
+    // "Kalo te përmbajtja" mbetet në faqen ku je dhe fokuson titullin e saj
+    await page.goto(site + '#kontakt', { waitUntil: 'networkidle0' });
+    await page.focus('.skip'); await page.keyboard.press('Enter'); await wait(300);
+    const skip = await page.evaluate(() => ({ view: document.querySelector('.view.on')?.id, focus: document.activeElement?.id, hash: location.hash }));
+    check('"Kalo te përmbajtja" mbetet në faqen aktuale', skip.view === 'kontakt' && skip.focus === 't-kontakt', JSON.stringify(skip));
+
+    // etiketat e vogla (eyebrow) kanë të njëjtën madhësi kudo
+    const eyebrowSizes = new Set();
+    for (const id of views) {
+      await page.goto(site + '#' + id, { waitUntil: 'networkidle0' });
+      (await page.$$eval('.view.on .eyebrow', (els) => els.map((e) => getComputedStyle(e).fontSize))).forEach((s) => eyebrowSizes.add(s));
+    }
+    check('etiketat (eyebrow) kanë të njëjtin stil kudo', eyebrowSizes.size === 1, [...eyebrowSizes].join(', '));
+
     // ---- Telefon ----
     for (const width of [360, 390, 768, 1024, 1440]) {
       await page.setViewport({ width, height: 800 });
@@ -171,6 +185,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.tap('#links a[href="#menu"]'); await wait(300);
     const after = await page.evaluate(() => ({ hash: location.hash, exp: document.getElementById('burger').getAttribute('aria-expanded') }));
     check('lidhja në menunë e telefonit hap faqen dhe e mbyll menunë', after.hash === '#menu' && after.exp === 'false', JSON.stringify(after));
+    await page.tap('#burger'); await wait(200);
+    await page.tap('#links a[href="#menu"]'); await wait(300);
+    check('menuja mbyllet kur prek faqen ku je tashmë', await page.$eval('#burger', (b) => b.getAttribute('aria-expanded')) === 'false');
+    // sigurohu që menuja është e hapur, pavarësisht rezultatit të testit më lart
+    if (await page.$eval('#burger', (b) => b.getAttribute('aria-expanded')) !== 'true') { await page.tap('#burger'); await wait(200); }
+    await page.touchscreen.tap(200, 780); await wait(300);
+    check('menuja mbyllet kur prek jashtë saj', await page.$eval('#burger', (b) => b.getAttribute('aria-expanded')) === 'false');
 
     // ---- Pa JavaScript ----
     const noJs = await browser.newPage();

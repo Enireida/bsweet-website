@@ -18,7 +18,9 @@
 
   const header = document.getElementById('hd');
   const burger = document.getElementById('burger');
-  const navLinks = document.querySelectorAll('#links a');
+  const linkList = document.getElementById('links');
+  const navLinks = linkList.querySelectorAll('a');
+  const skipLink = document.querySelector('.skip');
   const views = document.querySelectorAll('.view');
 
   /** @returns {string} id e faqes që duhet shfaqur, gjithmonë nga lista VIEWS */
@@ -60,6 +62,23 @@
   }
 
   burger.addEventListener('click', () => setMenuOpen(!header.classList.contains('open')));
+
+  // Menuja në telefon mbyllet sa herë preket një lidhje (edhe ajo e faqes ku je tashmë,
+  // që nuk ndryshon hash-in) ose diçka jashtë header-it.
+  linkList.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenuOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (header.classList.contains('open') && !header.contains(event.target)) setMenuOpen(false);
+  });
+
+  // "Kalo te përmbajtja": fokuson titullin e faqes aktuale pa ndryshuar adresën.
+  // Pa JavaScript lidhja punon vetë (#main), sepse të gjitha faqet janë të dukshme.
+  skipLink.addEventListener('click', (event) => {
+    event.preventDefault();
+    const heading = document.querySelector('.view.on [data-view-title]');
+    if (heading) heading.focus();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && header.classList.contains('open')) {
       setMenuOpen(false);
