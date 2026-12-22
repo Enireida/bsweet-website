@@ -71,7 +71,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         imgs.forEach((i) => { i.loading = 'eager'; });
         return { visible: visible.map((v) => v.id), title: document.title, imgCount: imgs.length };
       }, id);
-      await wait(400);
+      // pret derisa çdo imazh të jetë ngarkuar vërtet (deri në 8 s), jo një kohë fikse;
+      // një imazh "lazy" që s'ka nisur ende mund të ketë complete=true por naturalWidth=0
+      await page.waitForFunction((viewId) => [...document.querySelectorAll('#' + viewId + ' img')].every((i) => i.complete && i.naturalWidth > 0),
+        { timeout: 8000 }, id).catch(() => {});
       const broken = await page.$$eval(`#${id} img`, (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
       check(`faqja #${id} shfaqet vetëm ajo`, info.visible.length === 1 && info.visible[0] === id, info.visible.join(','));
       check(`faqja #${id} imazhet ngarkohen (${info.imgCount})`, broken.length === 0, broken.join(', '));

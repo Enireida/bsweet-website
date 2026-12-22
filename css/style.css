@@ -115,6 +115,7 @@ img{display:block;max-width:100%;height:auto}
 .bx .im img.h-s{height:150px}.bx .im img.h-m{height:170px}.bx .im img.h-l{height:190px}
 .bx h3{font-family:var(--serif);font-weight:600;font-size:40px;letter-spacing:1.5px;margin-top:26px}
 .bx p{color:var(--soft);font-size:15px;margin-top:6px}
+.box-note{margin-top:28px;text-align:center;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--brown)}
 
 /* Si porosit */
 .steps{display:grid;gap:18px;list-style:none}
