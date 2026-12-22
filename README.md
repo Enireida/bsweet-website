@@ -66,7 +66,7 @@ $env:BROWSER_EXE="C:\Users\reida\AppData\Local\ms-playwright\chromium_headless_s
 node tests/smoke.js
 ```
 
-40 kontrolle: lidhjet e DM-së, kontrasti i tekstit, stili i njëjtë i etiketave, lidhja "Kalo te përmbajtja", mbyllja e menusë në telefon, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
+41 kontrolle: alergjenët për çdo shije, lidhjet e DM-së, kontrasti i tekstit, stili i njëjtë i etiketave, lidhja "Kalo te përmbajtja", mbyllja e menusë në telefon, çdo faqe shfaqet e vetme, imazhet ngarkohen, lidhjet kanë destinacion, CSP, pa gabime në console, XSS te hash-i, navigimi, fokusi, menuja në telefon dhe tastiera, fallback pa JS, pa dalje anash në 360–1440 px, 404, robots, sitemap dhe ikonat.
 
 ## Publikimi
 
@@ -79,5 +79,5 @@ git -c user.email="170094959+Enireida@users.noreply.github.com" commit -m "..."
 ## Si të shtosh një shije të re
 
 1. Ruaj foton origjinale te `_burime/`, pastaj krijo `img/shija-<emri>.jpg`: 760×760, JPEG, pa metadata.
-2. Kopjo një `<li class="row">` te `#menu` në `index.html`. Ndrysho numrin, emrin, përshkrimin, `src` dhe `alt`.
+2. Kopjo një `<li class="row">` te `#menu` në `index.html`. Ndrysho numrin, emrin, përshkrimin, rreshtin e alergjenëve (`Përmban: …`, vetëm nga etiketa e furnitorit), `src` dhe `alt`.
 3. Nise `node tests/smoke.js`, pastaj bëj push.

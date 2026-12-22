@@ -102,6 +102,9 @@ img{display:block;max-width:100%;height:auto}
 .row .ln{width:80px;height:1.5px;background:var(--gold);margin:16px 0 12px}
 .row p{color:var(--soft);font-size:17px}
 .row img{width:380px;height:300px;object-fit:cover}
+.row .alg{font-size:13.5px;letter-spacing:.3px;margin-top:10px}
+.alg-note{margin-top:34px;padding-top:24px;border-top:1px solid var(--line);text-align:center;font-size:14.5px;color:var(--soft)}
+.alg-note a{text-decoration:underline;text-underline-offset:3px;color:var(--brown)}
 
 /* Kutitë */
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--paper);list-style:none}
@@ -154,6 +157,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .row{grid-template-columns:1fr 46%;gap:10px;padding:20px 0}
   .row h3{font-size:28px}.row .no{font-size:16px}.row p{font-size:13.5px}
   .row .ln{width:50px;margin:10px 0 8px}
+  .row .alg{font-size:12px;margin-top:6px}
   .row img{width:100%;height:150px}
   .boxes{grid-template-columns:1fr}
   .bx{border-right:0;border-bottom:1px solid var(--line)}
