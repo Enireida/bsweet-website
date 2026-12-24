@@ -108,7 +108,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check('lidhjet target=_blank kanë rel=noopener', unsafeBlank.length === 0, unsafeBlank.join(', '));
     // çdo buton që thotë "DM" hap bisedën direkte; "Hap Instagram-in" hap profilin
     const dmLinks = await page.$$eval('a', (as) => as.filter((a) => /\bDM/.test(a.textContent)).map((a) => a.getAttribute('href')));
-    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 6 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
+    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 7 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
     // çdo shije ka rreshtin e alergjenëve, dhe ka shënimin për gjurmët
     const alg = await page.evaluate(() => ({
       rows: document.querySelectorAll('#menu .row').length,
@@ -224,6 +224,29 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check('menuja mbyllet kur prek jashtë saj', await page.$eval('#burger', (b) => b.getAttribute('aria-expanded')) === 'false');
 
     // ---- Pa JavaScript ----
+    // "Krijo kutinë": çdo shije mbush një rresht, kutia plot mbyllet vetë, mesazhi del i saktë
+    await page.goto(site + '#krijo', { waitUntil: 'networkidle0' });
+    const pick = async (nos) => { for (const no of nos) await page.$eval(`.kr-l[data-no="${no}"]`, (b) => b.click()); };
+    const lidClosed = () => page.waitForFunction(() => !document.getElementById('kr-kapaku').hidden, { timeout: 5000 }).then(() => true, () => false);
+    const boxState = () => page.evaluate(() => ({ rows: document.querySelectorAll('.kr-row').length, slices: document.querySelectorAll('.kr-row img:not(.wait)').length, msg: document.getElementById('kr-msg').textContent }));
+    await pick(['16', '01']);
+    await wait(1600);
+    check('krijo kutinë: Box M nuk mbyllet me 2 shije', await page.$eval('#kr-kapaku', (l) => l.hidden) && await page.$eval('#kr-mbyll', (b) => b.disabled));
+    await pick(['05', '07']);
+    const shutM = await lidClosed(), m = await boxState();
+    check('krijo kutinë: Box M merr vetëm 3 shije dhe mbyllet vetë', shutM && m.rows === 3 && m.slices === 15 && m.msg === 'Përshëndetje! Dua Box M me: 01 Oreo, 05 Bajame me karamel, 16 Lotus.', JSON.stringify(m));
+    await page.$eval('#kr-hap', (b) => b.click());
+    await page.$eval('.kr-row[aria-label$="Lotus"]', (b) => b.click());
+    await page.$eval('input[name="kr-size"][value="L"]', (r) => r.click());
+    await pick(['01', '18']);
+    const shutL = await lidClosed(), l = await boxState();
+    check('krijo kutinë: Box L merr 4 shije, me shije të përsëritur', shutL && l.rows === 4 && l.msg === 'Përshëndetje! Dua Box L me: 01 Oreo x2, 05 Bajame me karamel, 18 Bajame dhe boronicë e thatë.', JSON.stringify(l));
+    await page.$eval('#kr-hap', (b) => b.click());
+    await page.$eval('input[name="kr-size"][value="XL"]', (r) => r.click());
+    await page.$eval('#kr-befaso', (b) => b.click());
+    const shutXL = await lidClosed(), x = await boxState();
+    check('krijo kutinë: "Më befaso" plotëson Box XL me 6 shije', shutXL && x.rows === 6 && x.slices === 24, JSON.stringify(x));
+
     const noJs = await browser.newPage();
     await noJs.setJavaScriptEnabled(false);
     await noJs.goto(site, { waitUntil: 'networkidle0' });

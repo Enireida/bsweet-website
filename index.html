@@ -31,7 +31,9 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/jost-latin.woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/krijo.css">
 <script src="js/main.js" defer></script>
+<script src="js/krijo.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -61,6 +63,7 @@
       <ul class="links" id="links">
         <li><a href="#home">Kreu</a></li>
         <li><a href="#menu">Menu</a></li>
+        <li><a href="#krijo">Krijo kutinë</a></li>
         <li><a href="#porosit">Porosit</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
@@ -128,6 +131,43 @@
     </ol>
     <div class="numrat"><h3>Dërgo numrat në DM</h3><p>P.sh. Box M: 01, 07, 16</p><a class="btn" href="https://ig.me/m/bsweet.al" target="_blank" rel="noopener noreferrer">Porosit në DM</a></div>
     <p class="alg-note">Të gjitha shijet mund të përmbajnë gjurmë kikirikësh. Nëse keni alergji, <a href="https://ig.me/m/bsweet.al" target="_blank" rel="noopener noreferrer">na shkruani në DM</a> para porosisë.</p>
+  </div>
+</section>
+
+<!-- ===================== KRIJO KUTINË ===================== -->
+<section id="krijo" class="view" aria-labelledby="t-krijo">
+  <div class="page">
+    <div class="ph"><h2 class="title" id="t-krijo" data-view-title tabindex="-1">Krijo kutinë tënde</h2><div class="rule" aria-hidden="true"></div><p class="lead">Prek shijet që do. Çdo shije mbush një rresht të kutisë.</p></div>
+    <noscript><p class="lead">Zgjidh shijet më poshtë dhe na i shkruaj në mesazh në Instagram.</p></noscript>
+    <div class="kr">
+      <div class="kr-box">
+        <fieldset class="kr-size"><legend>Madhësia e kutisë</legend><label><input type="radio" name="kr-size" value="M" checked><span>Box M<small>3 shije</small></span></label><label><input type="radio" name="kr-size" value="L"><span>Box L<small>4 shije</small></span></label><label><input type="radio" name="kr-size" value="XL"><span>Box XL<small>6 shije</small></span></label></fieldset>
+        <div class="kr-stage"><div class="kutia" id="kr-kutia" data-size="M" role="group" aria-label="Kutia jote" tabindex="-1"><div class="kr-in" id="kr-in"><p class="kr-hint" id="kr-hint">Zgjidh 3 shije</p></div><div class="kapaku" id="kr-kapaku" aria-hidden="true" hidden><i></i></div></div></div>
+        <p class="kr-say" id="kr-say" role="status"></p>
+        <div class="kr-acts" id="kr-edit"><button class="btn" id="kr-mbyll" type="button" disabled>Mbylle kutinë</button><button class="kr-text" id="kr-befaso" type="button">Më befaso</button><button class="kr-text" id="kr-zbraz" type="button" hidden>Zbraze</button></div>
+        <div class="kr-send" id="kr-send" hidden><p class="kr-msg" id="kr-msg"></p><div class="kr-acts"><a class="btn" id="kr-dm" href="https://ig.me/m/bsweet.al" target="_blank" rel="noopener noreferrer">Kopjo dhe hap DM</a><button class="kr-text" id="kr-hap" type="button">Ndryshoje</button></div><p class="kr-note">Nëse ke alergji, na e shkruaj bashkë me porosinë.</p></div>
+      </div>
+      <ul class="kr-list">
+        <li><button class="kr-l" type="button" data-no="01" data-name="Oreo"><img src="img/krijo/01.webp" width="280" height="241" loading="lazy" decoding="async" alt=""><span>Oreo</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="02" data-name="Bajame"><img src="img/krijo/02.webp" width="280" height="243" loading="lazy" decoding="async" alt=""><span>Bajame</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="03" data-name="Atom me petale dhe stika"><img src="img/krijo/03.webp" width="280" height="247" loading="lazy" decoding="async" alt=""><span>Atom me petale dhe stika</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="04" data-name="Atom me mjaltë dhe stika"><img src="img/krijo/04.webp" width="280" height="220" loading="lazy" decoding="async" alt=""><span>Atom me mjaltë dhe stika</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="05" data-name="Bajame me karamel"><img src="img/krijo/05.webp" width="280" height="227" loading="lazy" decoding="async" alt=""><span>Bajame me karamel</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="06" data-name="Manaferra, fiq dhe fruta të thata"><img src="img/krijo/06.webp" width="269" height="250" loading="lazy" decoding="async" alt=""><span>Manaferra, fiq dhe fruta të thata</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="07" data-name="Snickers"><img src="img/krijo/07.webp" width="280" height="227" loading="lazy" decoding="async" alt=""><span>Snickers</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="08" data-name="Stika dhe luleshtrydhe"><img src="img/krijo/08.webp" width="278" height="250" loading="lazy" decoding="async" alt=""><span>Stika dhe luleshtrydhe</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="09" data-name="Stika dhe çokollatë"><img src="img/krijo/09.webp" width="280" height="242" loading="lazy" decoding="async" alt=""><span>Stika dhe çokollatë</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="10" data-name="Atom me petale dhe fruta të thata"><img src="img/krijo/10.webp" width="280" height="247" loading="lazy" decoding="async" alt=""><span>Atom me petale dhe fruta të thata</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="11" data-name="Sultan me stika"><img src="img/krijo/11.webp" width="271" height="250" loading="lazy" decoding="async" alt=""><span>Sultan me stika</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="12" data-name="Sultan me shegë dhe stika"><img src="img/krijo/12.webp" width="251" height="250" loading="lazy" decoding="async" alt=""><span>Sultan me shegë dhe stika</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="13" data-name="Stika dhe petale"><img src="img/krijo/13.webp" width="252" height="250" loading="lazy" decoding="async" alt=""><span>Stika dhe petale</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="14" data-name="Toffee Caramel me kadaif"><img src="img/krijo/14.webp" width="272" height="250" loading="lazy" decoding="async" alt=""><span>Toffee Caramel me kadaif</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="15" data-name="Stika Intense"><img src="img/krijo/15.webp" width="280" height="234" loading="lazy" decoding="async" alt=""><span>Stika Intense</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="16" data-name="Lotus"><img src="img/krijo/16.webp" width="280" height="240" loading="lazy" decoding="async" alt=""><span>Lotus</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="17" data-name="Bajame me pluhur ari"><img src="img/krijo/17.webp" width="280" height="243" loading="lazy" decoding="async" alt=""><span>Bajame me pluhur ari</span><b hidden></b></button></li>
+        <li><button class="kr-l" type="button" data-no="18" data-name="Bajame dhe boronicë e thatë"><img src="img/krijo/18.webp" width="279" height="250" loading="lazy" decoding="async" alt=""><span>Bajame dhe boronicë e thatë</span><b hidden></b></button></li>
+      </ul>
+    </div>
   </div>
 </section>
 
