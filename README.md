@@ -7,7 +7,7 @@ Website statik për B Sweet (llokum artizanal). Porositë bëhen në DM në Inst
 ## Arkitektura
 
 ```
-index.html        faqja e vetme; 5 "faqe" (views): #home, #menu, #kutite, #porosit, #kontakt
+index.html        faqja e vetme; 4 "faqe" (views): #home, #menu, #krijo, #kontakt (#porosit dhe #kutite ridrejtohen te #krijo)
 404.html          faqja e gabimit (GitHub Pages e shfaq vetë)
 css/style.css     të gjitha stilet (fontet → tokens → bazë → header → views → seksione → telefon)
 js/boot.js        1 rresht në <head>: shënon që JS punon (klasa .js)

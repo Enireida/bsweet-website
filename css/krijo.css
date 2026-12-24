@@ -43,6 +43,11 @@
 @media (hover:hover){.kr-l:hover img{transform:translateY(-6px)}}
 .kr-l:active img{transform:scale(1.06,.9)}
 .kr-fly{transform-origin:0 0;position:fixed;left:0;top:0;z-index:90;pointer-events:none;object-fit:contain}
+.kr-real{margin-top:88px;padding-top:56px;border-top:1px solid var(--line);text-align:center}
+.kr-real h3{margin:0 0 8px;font:600 36px/1.15 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:var(--brown)}
+.kr-real>p{margin:0;font-size:17px;line-height:1.5;color:var(--soft)}
+.kr-real .boxes{margin:36px 0 28px}
+.kr-real a{color:var(--brown);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:980px){
   .kr{display:block}
   .kr-box{top:69px;z-index:5;margin:0 -8px 24px;padding:10px 8px 12px;background:var(--cream);border-bottom:1px solid var(--line)}

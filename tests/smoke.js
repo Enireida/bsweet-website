@@ -108,7 +108,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check('lidhjet target=_blank kanë rel=noopener', unsafeBlank.length === 0, unsafeBlank.join(', '));
     // çdo buton që thotë "DM" hap bisedën direkte; "Hap Instagram-in" hap profilin
     const dmLinks = await page.$$eval('a', (as) => as.filter((a) => /\bDM/.test(a.textContent)).map((a) => a.getAttribute('href')));
-    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 7 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
+    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 6 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
     // çdo shije ka rreshtin e alergjenëve, dhe ka shënimin për gjurmët
     const alg = await page.evaluate(() => ({
       rows: document.querySelectorAll('#menu .row').length,
@@ -246,6 +246,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await page.$eval('#kr-befaso', (b) => b.click());
     const shutXL = await lidClosed(), x = await boxState();
     check('krijo kutinë: "Më befaso" plotëson Box XL me 6 shije', shutXL && x.rows === 6 && x.slices === 24, JSON.stringify(x));
+
+    // adresat e faqeve të hequra nuk prishen
+    for (const gone of ['porosit', 'kutite']) {
+      await page.goto(site + '#' + gone, { waitUntil: 'networkidle0' });
+      const on = await page.$$eval('.view.on', (v) => v.map((e) => e.id).join());
+      check(`lidhja e vjetër #${gone} çon te Krijo kutinë`, on === 'krijo', on);
+    }
 
     const noJs = await browser.newPage();
     await noJs.setJavaScriptEnabled(false);

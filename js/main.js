@@ -9,12 +9,10 @@
     home:    { title: 'B Sweet — Llokum autentik turk, punuar me dorë', nav: 'home' },
     menu:    { title: 'Menu — B Sweet',              nav: 'menu' },
     krijo:   { title: 'Krijo kutinë tënde — B Sweet', nav: 'krijo' },
-    kutite:  { title: 'Kutitë — B Sweet',            nav: 'porosit' },
-    porosit: { title: 'Si të porosisësh — B Sweet',  nav: 'porosit' },
     kontakt: { title: 'Kontakt — B Sweet',           nav: 'kontakt' },
   });
   /** Adresa të vjetra që ridrejtohen. */
-  const ALIASES = Object.freeze({ shijet: 'menu' });
+  const ALIASES = Object.freeze({ shijet: 'menu', kutite: 'krijo', porosit: 'krijo' });
   const DEFAULT_VIEW = 'home';
 
   const header = document.getElementById('hd');
