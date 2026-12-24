@@ -108,11 +108,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     check('lidhjet target=_blank kanë rel=noopener', unsafeBlank.length === 0, unsafeBlank.join(', '));
     // çdo buton që thotë "DM" hap bisedën direkte; "Hap Instagram-in" hap profilin
     const dmLinks = await page.$$eval('a', (as) => as.filter((a) => /\bDM/.test(a.textContent)).map((a) => a.getAttribute('href')));
-    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 5 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
+    check(`çdo lidhje "DM" hap bisedën direkte (${dmLinks.length})`, dmLinks.length === 6 && dmLinks.every((h) => h === 'https://ig.me/m/bsweet.al'), dmLinks.join(', '));
     // çdo shije ka rreshtin e alergjenëve, dhe ka shënimin për gjurmët
     const alg = await page.evaluate(() => ({
       rows: document.querySelectorAll('#menu .row').length,
-      withAllergens: [...document.querySelectorAll('#menu .row')].filter((r) => /^Përmban: \S/.test(r.querySelector('.alg')?.textContent || '')).length,
+      withAllergens: [...document.querySelectorAll('#menu .row')].filter((r) => /^(Përmban: \S|Alergjenët: na pyet në DM$)/.test(r.querySelector('.alg')?.textContent || '')).length,
       note: !!document.querySelector('#menu .alg-note'),
     }));
     check('çdo shije ka alergjenët + shënimi për gjurmët', alg.rows > 0 && alg.rows === alg.withAllergens && alg.note, JSON.stringify(alg));

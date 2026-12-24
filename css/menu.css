@@ -1,0 +1,18 @@
+/* Menu: 18 shijet me numra, si te menuja e Instagram-it */
+.shijet{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+.shijet .row{display:block;margin:0;padding:0;border:0;text-align:center}
+.shijet img{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
+.shijet .no{margin:10px 0 4px;font:600 26px/1 "Cormorant Garamond",serif;color:var(--gold-text);letter-spacing:0;font-variant-numeric:lining-nums}
+.shijet h3{margin:0 auto;max-width:13em;font:400 21px/1.35 "Jost",sans-serif;color:var(--brown);text-transform:none;letter-spacing:.01em;text-wrap:balance}
+.shijet .alg{margin:8px auto 0;max-width:24em;font-size:15px;line-height:1.45;color:var(--soft)}
+.numrat{margin:64px 0 32px;padding:40px 24px 44px;background:var(--brown);text-align:center}
+.numrat h3{margin:0;font:600 36px/1.15 "Cormorant Garamond",serif;color:var(--cream)}
+.numrat p{margin:10px 0 24px;font-size:19px;color:var(--cream)}
+.numrat .btn{background:var(--cream);border-color:var(--cream);color:var(--brown)}
+@media (max-width:760px){
+  .shijet{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
+  .shijet h3{font-size:18px}
+  .shijet .alg{font-size:14px}
+  .numrat{margin-top:44px}
+  .numrat h3{font-size:30px}
+}
